@@ -40,7 +40,7 @@ public class JavaConsoleCalculator {
         System.out.println("<--- Welcome to Java Console Calculator --->");
 
         while (exit) {
-            System.out.println("Select the operation you want to perform:");
+            System.out.println("Select an operation you want to perform:");
             System.out.println("1. Addition");
             System.out.println("2. Subtraction");
             System.out.println("3. Multiplication");
@@ -52,49 +52,47 @@ public class JavaConsoleCalculator {
             if (sc.hasNextInt()) {
                 int choice = sc.nextInt();
 
-                if(choice >= 1 && choice <= 4) {
+                System.out.print("Enter first number: ");
+                double num1 = sc.nextDouble();
 
-                    System.out.print("Enter first number: ");
-                    double num1 = sc.nextDouble();
+                System.out.print("Enter second number: ");
+                double num2 = sc.nextDouble();
 
-                    System.out.print("Enter second number: ");
-                    double num2 = sc.nextDouble();
+                Double result = null;
 
-                    Double result = null;
+                switch (choice) {
+                    case 1: 
+                    result = add(num1, num2);
+                    break;
 
-                    switch (choice) {
-                        case 1: 
-                        result = add(num1, num2);
+                    case 2: 
+                    result = subtract(num1, num2);
+                    break;
+
+                    case 3: 
+                    result = multiply(num1, num2);
+                    break;
+
+                    case 4: 
+                    result = divide(num1, num2);
+                    break;
+
+                    case 5: 
+                        exit = false;
+                        System.out.println("<--- Exiting the Calculator --->");
                         break;
 
-                        case 2: 
-                        result = subtract(num1, num2);
-                        break;
-
-                        case 3: 
-                        result = multiply(num1, num2);
-                        break;
-
-                        case 4: 
-                        result = divide(num1, num2);
-                        break;
-                    }
-                    if (result != null) {
-                        printResult(result);
-                    }
-                    System.out.println("-----------------------------------------");
-
-                } else if (choice == 5) {
-                    System.out.println("<--- Exiting the Calculator --->");
-                    exit = false;
-
-                } else {
-
+                    default:
                     System.out.println("Invalid choice, Please select a valid choice!");
+                    break;
+                    
                 }
+                if (result != null) {
+                    printResult(result);
+                }
+                System.out.println("-----------------------------------------");
 
             } else {
-
                 System.out.println("Invalid choice, Please select a valid choice!");
                 sc.next();
                 continue;
