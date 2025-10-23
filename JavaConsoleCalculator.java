@@ -52,30 +52,45 @@ public class JavaConsoleCalculator {
             if (sc.hasNextInt()) {
                 int choice = sc.nextInt();
 
-                System.out.print("Enter first number: ");
-                double num1 = sc.nextDouble();
-
-                System.out.print("Enter second number: ");
-                double num2 = sc.nextDouble();
-
+                double num1, num2;
                 Double result = null;
 
                 switch (choice) {
                     case 1: 
-                    result = add(num1, num2);
-                    break;
+                        System.out.print("Enter first number: ");
+                        num1 = sc.nextDouble();
+
+                        System.out.print("Enter second number: ");
+                        num2 = sc.nextDouble();
+                        result = add(num1, num2);
+                        break;
 
                     case 2: 
-                    result = subtract(num1, num2);
-                    break;
+                        System.out.print("Enter first number: ");
+                        num1 = sc.nextDouble();
+
+                        System.out.print("Enter second number: ");
+                        num2 = sc.nextDouble();
+                        result = subtract(num1, num2);
+                        break;
 
                     case 3: 
-                    result = multiply(num1, num2);
-                    break;
+                        System.out.print("Enter first number: ");
+                        num1 = sc.nextDouble();
+
+                        System.out.print("Enter second number: ");
+                        num2 = sc.nextDouble();
+                        result = multiply(num1, num2);
+                        break;
 
                     case 4: 
-                    result = divide(num1, num2);
-                    break;
+                        System.out.print("Enter first number: ");
+                        num1 = sc.nextDouble();
+
+                        System.out.print("Enter second number: ");
+                        num2 = sc.nextDouble();
+                        result = divide(num1, num2);
+                        break;
 
                     case 5: 
                         exit = false;
